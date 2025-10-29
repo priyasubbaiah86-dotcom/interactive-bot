@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline Interview Bot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2ff;
+      margin: 0; padding: 0;
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh;
+    }
+    .container {
+      width: 90%; max-width: 600px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      display: flex; flex-direction: column;
+      height: 80vh;
+    }
+    header {
+      background: #4f46e5;
+      color: white;
+      padding: 1rem;
+      font-weight: bold;
+      font-size: 1.25rem;
+      border-radius: 10px 10px 0 0;
+      text-align: center;
+    }
+    #chat {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .msg {
+      max-width: 70%;
+      padding: 0.75rem 1rem;
+      border-radius: 15px;
+      line-height: 1.4;
+    }
+    .bot {
+      background: #e0e7ff;
+      align-self: flex-start;
+      border: 1px solid #c7d2fe;
+    }
+    .user {
+      background: #4f46e5;
+      color: white;
+      align-self: flex-end;
+    }
+    footer {
+      display: flex;
+      border-top: 1px solid #ddd;
+      padding: 0.5rem;
+    }
+    input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 1rem;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      margin-left: 0.5rem;
+      padding: 0 1.5rem;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #3730a3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>💼 Software Engineer Interview Bot</header>
+    <div id="chat">
+      <div class="msg bot">👋 Hi! I’m your offline interview coach. Let’s start your Software Engineer interview. Ready?</div>
+    </div>
+    <footer>
+      <input type="text" id="userInput" placeholder="Type your answer..." autocomplete="off" />
+      <button id="sendBtn">Send</button>
+    </footer>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    // Predefined questions for Software Engineer role
+    const questions = [
+      "Tell me about yourself.",
+      "What programming languages are you most comfortable with?",
+      "Describe a challenging bug you fixed and how you solved it.",
+      "How do you ensure your code is maintainable and readable?",
+      "Have you used version control systems? Which ones?",
+      "Explain the difference between synchronous and asynchronous programming.",
+      "Describe a project where you worked in a team. What role did you play?",
+      "How do you stay updated with new technologies?",
+      "What is your approach to testing and debugging code?",
+      "Why do you want to work as a Software Engineer in our company?"
+    ];
+
+    let currentQuestionIndex = 0;
+
+    function addMessage(text, sender) {
+      const msg = document.createElement("div");
+      msg.className = "msg " + sender;
+      msg.textContent = text;
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function botNextQuestion() {
+      if (currentQuestionIndex < questions.length) {
+        addMessage(questions[currentQuestionIndex], "bot");
+      } else {
+        addMessage("✅ That was all the questions! Good luck with your interview!", "bot");
+      }
+    }
+
+    function handleUserInput() {
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      addMessage(userText, "user");
+      input.value = "";
+
+      // Optional: give canned feedback based on keywords
+      let feedback = "Thanks for your answer!";
+      if (/bug|error|issue/.test(userText.toLowerCase())) {
+        feedback = "Great! You explained your problem-solving skills clearly.";
+      } else if (/team|collaborate/.test(userText.toLowerCase())) {
+        feedback = "Nice! You highlighted teamwork effectively.";
+      }
+      addMessage(feedback, "bot");
+
+      currentQuestionIndex++;
+      setTimeout(botNextQuestion, 1000); // next question after 1s
+    }
+
+    sendBtn.addEventListener("click", handleUserInput);
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        handleUserInput();
+      }
+    });
+
+    // Start the first question automatically
+    setTimeout(botNextQuestion, 1000);
+  </script>
+</body>
+</html>
